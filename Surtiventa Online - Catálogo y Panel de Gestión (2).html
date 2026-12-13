@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surtiventa Online | Catálogo Oficial - Barinas</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        },
+                        brand: {
+                            orange: '#f97316',
+                            amber: '#f59e0b',
+                            cashea: '#10b981',
+                            whatsapp: '#25D366',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-800 font-sans antialiased selection:bg-orange-400 selection:text-white">
+
+    <!-- ==================== BARRA INFORMATIVA SUPERIOR ==================== -->
+    <div class="bg-navy-950 text-slate-200 text-xs sm:text-sm py-2 px-4 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center lg:justify-between gap-2 text-center">
+            <p class="font-medium tracking-wide">
+                📍 Barinas, C.C. Forum Piso 2 Local 62
+                <span class="hidden sm:inline mx-1.5 text-slate-600">|</span>
+                <span class="block sm:inline">🕒 Lun a Sáb: 9:00 AM - 6:00 PM</span>
+                <span class="hidden md:inline mx-1.5 text-slate-600">|</span>
+                <span class="block md:inline text-emerald-400 font-semibold">💳 Aliado Cashea: 40% inicial + 3 cuotas</span>
+            </p>
+            <div class="flex items-center gap-3 text-xs text-slate-300">
+                <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 bg-slate-800 text-emerald-300 px-2.5 py-0.5 rounded-full border border-slate-700 font-semibold">
+                    <i class="fa-solid fa-hard-drive text-amber-400"></i>
+                    <span>Guardado local</span>
+                </span>
+                <span class="hidden lg:inline"><i class="fa-brands fa-instagram text-orange-400 mr-1"></i>@surtiventaonlineoficial</span>
+                <span class="hidden lg:inline"><i class="fa-brands fa-whatsapp text-emerald-400 mr-1"></i>0414-5125799</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ENCABEZADO PRINCIPAL ==================== -->
+    <header class="sticky top-0 z-40 bg-navy-900 text-white shadow-lg border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-3 md:gap-5">
+
+                <!-- Logo + Botones Móvil -->
+                <div class="w-full md:w-auto flex items-center justify-between gap-3">
+                    <a href="#" id="headerLogoContainer" class="flex items-center gap-3 group focus:outline-none">
+                        <!-- Logo inicial renderizado de inmediato -->
+                        <svg class="w-11 h-11 shrink-0 drop-shadow" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="64" height="64" rx="16" fill="#1e293b"/>
+                            <rect x="3" y="3" width="58" height="58" rx="13" stroke="#f97316" stroke-width="2.5"/>
+                            <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="25">SV</text>
+                            <circle cx="50" cy="14" r="5" fill="#10b981"/>
+                        </svg>
+                        <div class="leading-tight">
+                            <span class="block font-extrabold text-base sm:text-lg text-white tracking-tight">Surtiventa <span class="text-orange-400">Online</span></span>
+                            <span class="block text-[10px] sm:text-xs text-slate-400 font-medium">@surtiventaonlineoficial</span>
+                        </div>
+                    </a>
+
+                    <!-- Botones en Móvil -->
+                    <div class="flex md:hidden items-center gap-2">
+                        <button onclick="openAdminModal()" class="bg-orange-500 hover:bg-orange-400 text-white font-bold text-xs px-3 py-2.5 rounded-xl shadow transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus-circle"></i>
+                            <span>Admin</span>
+                        </button>
+                        <button onclick="openCartDrawer()" class="relative bg-slate-800 hover:bg-slate-700 text-white p-2.5 rounded-xl border border-slate-700 transition" aria-label="Abrir carrito">
+                            <i class="fa-solid fa-cart-shopping text-lg"></i>
+                            <span id="cartBadgeMobile" class="hidden absolute -top-1.5 -right-1.5 bg-orange-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Buscador de Productos en Tiempo Real -->
+                <div class="w-full md:flex-1 max-w-2xl relative">
+                    <div class="relative flex items-center">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 text-slate-400"></i>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Buscar en Ferretería, Motos, Computación, Hogar, Belleza..."
+                            class="w-full bg-white text-slate-900 placeholder-slate-400 pl-11 pr-10 py-2.5 sm:py-3 rounded-xl border-2 border-transparent focus:border-orange-400 focus:outline-none shadow-inner text-sm sm:text-base transition"
+                        >
+                        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 text-slate-400 hover:text-slate-700 p-1" aria-label="Limpiar búsqueda">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Botones en Escritorio -->
+                <div class="hidden md:flex items-center gap-3 shrink-0">
+                    <button onclick="openAdminModal()" class="bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-md hover:shadow-lg transition flex items-center gap-2">
+                        <i class="fa-solid fa-plus-circle"></i>
+                        <span>Agregar Mercancía / Admin</span>
+                    </button>
+                    <button onclick="openCartDrawer()" class="relative bg-slate-800 hover:bg-slate-700 text-white px-4 py-2.5 rounded-xl border border-slate-700 transition flex items-center gap-2 font-medium text-sm">
+                        <i class="fa-solid fa-cart-shopping text-orange-400 text-base"></i>
+                        <span>Carrito</span>
+                        <span id="cartBadgeDesktop" class="bg-orange-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== BANNER HERO COMPACTO ==================== -->
+    <section class="bg-gradient-to-br from-navy-900 via-slate-900 to-navy-800 text-white py-7 sm:py-9 px-4 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-5">
+            <div class="text-center lg:text-left max-w-2xl">
+                <div class="inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold px-3 py-1 rounded-full mb-2.5">
+                    <i class="fa-solid fa-store"></i>
+                    <span>Tienda Física en Barinas • C.C. Forum Piso 2 Local 62</span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+                    Todo lo que necesitas en <span class="text-orange-400">Surtiventa Online</span>
+                </h1>
+                <p class="text-slate-300 mt-2 text-sm sm:text-base">
+                    Explora nuestros 9 catálogos especializados. Paga en Divisas, Pago Móvil (BCV), Binance, Zinli o llévatelo hoy con <strong class="text-emerald-400">Cashea (40% inicial + 3 cuotas)</strong>.
+                </p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3 shrink-0">
+                <a href="#catalogo" class="bg-orange-500 hover:bg-orange-400 text-white font-bold px-5 py-3 rounded-xl shadow-lg transition flex items-center gap-2 text-sm sm:text-base">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Explorar Catálogos</span>
+                </a>
+                <a href="https://wa.me/584145125799?text=Hola%20Surtiventa%20Online%2C%20quisiera%20consultar%20sobre%20un%20producto." target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-5 py-3 rounded-xl shadow-lg transition flex items-center gap-2 text-sm sm:text-base">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>WhatsApp Ventas</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== LOS 9 CATÁLOGOS + TODOS ==================== -->
+    <section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-3">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg sm:text-xl font-extrabold text-navy-900 flex items-center gap-2">
+                <i class="fa-solid fa-grid-2 text-orange-500"></i>
+                <span>Nuestros 9 Catálogos</span>
+            </h2>
+            <span id="productCountLabel" class="text-xs sm:text-sm font-semibold text-slate-600 bg-slate-200/80 px-3 py-1 rounded-full">
+                9 productos
+            </span>
+        </div>
+
+        <!-- Tarjetas visuales de categorías (siempre visibles desde el primer milisegundo) -->
+        <div id="categoryGrid" class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2.5">
+            <!-- Se renderizan dinámicamente con contadores exactos inmediatamente al cargar -->
+        </div>
+    </section>
+
+    <!-- ==================== LISTADO DE PRODUCTOS ==================== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 min-h-[45vh]">
+        <!-- Estado vacío -->
+        <div id="emptyState" class="hidden py-14 text-center bg-white rounded-2xl border border-slate-200 shadow-sm p-8">
+            <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                <i class="fa-solid fa-box-open"></i>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900">No se encontraron productos</h3>
+            <p class="text-slate-500 text-sm mt-1 max-w-md mx-auto">
+                No hay mercancía que coincida con tu búsqueda o categoría actual. Puedes ver todos los catálogos o agregar nueva mercancía ahora mismo.
+            </p>
+            <div class="mt-5 flex flex-wrap justify-center gap-3">
+                <button onclick="resetFilters()" class="bg-navy-900 hover:bg-navy-800 text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition">
+                    Ver Todos los Productos
+                </button>
+                <button onclick="openAdminModal()" class="bg-orange-500 hover:bg-orange-400 text-white font-bold px-4 py-2.5 rounded-xl text-sm transition">
+                    <i class="fa-solid fa-plus mr-1"></i> Agregar Mercancía
+                </button>
+            </div>
+        </div>
+
+        <!-- Grid de Tarjetas de Productos -->
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            <!-- Renderizado inmediatamente por JS -->
+        </div>
+    </main>
+
+    <!-- ==================== INFORMACIÓN DE LA TIENDA Y MÉTODOS DE PAGO ==================== -->
+    <section class="bg-white border-t border-slate-200 mt-12 py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <!-- Métodos de Pago -->
+            <div class="mb-12">
+                <div class="text-center mb-6">
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900">Métodos de Pago Aceptados</h2>
+                    <p class="text-slate-500 text-sm mt-1">Comodidad y facilidades para todas tus compras en Surtiventa Online</p>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col items-center text-center hover:border-orange-400 transition">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-2">
+                            <i class="fa-solid fa-money-bill-wave"></i>
+                        </div>
+                        <span class="font-bold text-navy-900 text-sm">Divisas ($)</span>
+                        <span class="text-xs text-slate-500 mt-0.5">Efectivo en tienda</span>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col items-center text-center hover:border-orange-400 transition">
+                        <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl mb-2">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+                        <span class="font-bold text-navy-900 text-sm">Pago Móvil (BCV)</span>
+                        <span class="text-xs text-slate-500 mt-0.5">A tasa oficial del día</span>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col items-center text-center hover:border-orange-400 transition">
+                        <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-2">
+                            <i class="fa-solid fa-coins"></i>
+                        </div>
+                        <span class="font-bold text-navy-900 text-sm">Binance (USDT)</span>
+                        <span class="text-xs text-slate-500 mt-0.5">Transferencia directa</span>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col items-center text-center hover:border-orange-400 transition">
+                        <div class="w-11 h-11 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl mb-2">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+                        <span class="font-bold text-navy-900 text-sm">Zinli</span>
+                        <span class="text-xs text-slate-500 mt-0.5">Pago rápido en USD</span>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-col items-center text-center hover:border-emerald-400 transition col-span-2 sm:col-span-1">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xl mb-2">
+                            <i class="fa-solid fa-credit-card"></i>
+                        </div>
+                        <span class="font-bold text-emerald-900 text-sm">Cashea</span>
+                        <span class="text-xs text-emerald-700 font-semibold mt-0.5">40% inicial + 3 cuotas</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjetas de Ubicación, Horario y Contacto -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-navy-900 text-white rounded-2xl p-6 shadow-md">
+                    <div class="w-10 h-10 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center text-lg mb-4">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Nuestra Ubicación</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        <strong>C.C. Forum, Piso 2, Local 62</strong><br>
+                        Barinas, Venezuela.
+                    </p>
+                    <p class="text-amber-300/90 text-xs mt-3 bg-white/5 p-3 rounded-xl border border-white/10">
+                        <i class="fa-solid fa-map-pin mr-1"></i>
+                        <strong>Referencia:</strong> Enfrente de la manga de coleo Casa del Llano y al lado de la Universidad Santiago Mariño.
+                    </p>
+                </div>
+
+                <div class="bg-navy-900 text-white rounded-2xl p-6 shadow-md">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg mb-4">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Horario de Atención</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Atendemos en tienda física y vía WhatsApp en horario corrido:
+                    </p>
+                    <div class="mt-4 bg-white/5 p-3.5 rounded-xl border border-white/10">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-slate-300">Lunes a Sábado</span>
+                            <span class="font-bold text-orange-400">9:00 AM a 6:00 PM</span>
+                        </div>
+                        <div class="flex justify-between text-xs text-slate-400 mt-1.5 pt-1.5 border-t border-white/10">
+                            <span>Domingos</span>
+                            <span>Cerrado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-navy-900 text-white rounded-2xl p-6 shadow-md">
+                    <div class="w-10 h-10 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center text-lg mb-4">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Atención al Cliente</h3>
+                    <div class="space-y-3 mt-3">
+                        <a href="https://wa.me/584145125799" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 bg-emerald-600 hover:bg-emerald-500 text-white p-3 rounded-xl transition">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <div>
+                                <div class="text-[11px] uppercase tracking-wider text-emerald-100 font-semibold">WhatsApp Oficial de Ventas</div>
+                                <div class="font-bold text-base">0414-5125799</div>
+                            </div>
+                        </a>
+                        <div class="flex items-center gap-3 bg-white/5 p-3 rounded-xl border border-white/10">
+                            <i class="fa-solid fa-phone text-orange-400 text-lg ml-1"></i>
+                            <div>
+                                <div class="text-[11px] uppercase tracking-wider text-slate-400">Teléfono Adicional</div>
+                                <div class="font-bold text-sm text-white">0422-2105022</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PIE DE PÁGINA ==================== -->
+    <footer class="bg-navy-950 text-slate-400 py-8 px-4 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div id="footerLogoContainer" class="flex items-center gap-3">
+                <!-- Renderizado por JS -->
+            </div>
+            <div class="text-center md:text-right text-xs sm:text-sm">
+                <p class="text-slate-300 font-medium">Surtiventa Online (<span class="text-orange-400">@surtiventaonlineoficial</span>)</p>
+                <p class="mt-1">C.C. Forum, Piso 2, Local 62, Barinas, Venezuela. © <span id="currentYear"></span> Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== BOTÓN FLOTANTE DE WHATSAPP ==================== -->
+    <a href="https://wa.me/584145125799?text=Hola%20Surtiventa%20Online%2C%20vengo%20de%20su%20p%C3%A1gina%20web%20y%20necesito%20informaci%C3%B3n."
+       target="_blank"
+       rel="noopener noreferrer"
+       class="fixed bottom-5 right-5 z-40 bg-brand-whatsapp hover:bg-emerald-500 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-3xl transition transform hover:scale-110 ring-4 ring-emerald-500/30"
+       aria-label="WhatsApp Oficial 0414-5125799"
+       title="WhatsApp Oficial: 0414-5125799">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- ==================== PANEL LATERAL DEL CARRITO DE COMPRAS ==================== -->
+    <div id="cartDrawerOverlay" class="fixed inset-0 z-50 bg-navy-950/60 backdrop-blur-sm hidden transition-opacity" onclick="closeCartDrawer()"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-cart-shopping text-orange-400 text-lg"></i>
+                <h2 class="font-bold text-lg">Tu Carrito de Compras</h2>
+            </div>
+            <button onclick="closeCartDrawer()" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+        <div class="border-t border-slate-200 p-5 bg-slate-50 space-y-3">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-slate-600">
+                    <span>Total en Divisas:</span>
+                    <span id="cartTotalDivisas" class="font-extrabold text-lg text-navy-900">$0.00</span>
+                </div>
+                <div id="cartTotalBcvRow" class="hidden flex justify-between text-slate-500 text-xs">
+                    <span>Total estimado BCV:</span>
+                    <span id="cartTotalBcv" class="font-bold text-slate-700">$0.00</span>
+                </div>
+                <div id="cartCasheaRow" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-xs text-emerald-900 mt-2">
+                    <div class="font-bold text-emerald-700 flex items-center gap-1.5">
+                        <i class="fa-solid fa-credit-card"></i>
+                        <span>Estimado con Cashea (40% + 3 cuotas):</span>
+                    </div>
+                    <div id="cartCasheaDetail" class="font-semibold text-emerald-800 mt-0.5">Inicial $0.00 | 3 cuotas de $0.00</div>
+                </div>
+            </div>
+            <button onclick="sendCartToWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-base">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Enviar Pedido por WhatsApp</span>
+            </button>
+            <button onclick="clearCart()" class="w-full text-slate-500 hover:text-red-600 text-xs font-medium py-1.5 transition">
+                Vaciar carrito
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== MODAL PANEL DE ADMINISTRACIÓN ==================== -->
+    <div id="adminModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-navy-950/75 backdrop-blur-sm p-3 sm:p-6">
+        <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden my-4 animate-fade-in">
+            <!-- Cabecera -->
+            <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-orange-500 text-white flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-base sm:text-lg leading-tight">Panel de Administración - Surtiventa Online</h2>
+                        <p class="text-xs text-slate-400">Agrega mercancía, edita tu inventario o sube tu logo oficial</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminModal()" class="text-slate-400 hover:text-white p-2 rounded-xl hover:bg-white/10 transition">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Pestañas -->
+            <div class="flex border-b border-slate-200 bg-slate-50 px-4 pt-2 gap-2 overflow-x-auto no-scrollbar">
+                <button onclick="switchAdminTab('form')" id="tabBtnForm" class="px-4 py-2.5 text-sm font-bold border-b-2 border-orange-500 text-navy-900 whitespace-nowrap transition">
+                    <i class="fa-solid fa-plus-circle mr-1.5 text-orange-500"></i><span id="tabFormLabel">Agregar Producto</span>
+                </button>
+                <button onclick="switchAdminTab('inventory')" id="tabBtnInventory" class="px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-navy-900 whitespace-nowrap transition">
+                    <i class="fa-solid fa-list-check mr-1.5"></i>Inventario (<span id="adminInventoryCount">0</span>)
+                </button>
+                <button onclick="switchAdminTab('logo')" id="tabBtnLogo" class="px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-navy-900 whitespace-nowrap transition">
+                    <i class="fa-solid fa-image mr-1.5"></i>Cambiar Logo
+                </button>
+            </div>
+
+            <!-- TAB 1: AGREGAR / EDITAR PRODUCTO -->
+            <div id="adminTabForm" class="p-5 sm:p-6">
+                <form id="productForm" onsubmit="handleSaveProduct(event)" class="space-y-4">
+                    <input type="hidden" id="editProductId">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nombre del Producto *</label>
+                            <input type="text" id="prodName" required placeholder="Ej: Taladro Percutor 1/2 Pulgada" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Catálogo / Categoría *</label>
+                            <select id="prodCategory" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none text-sm bg-white"></select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Precio Divisas ($) *</label>
+                            <input type="number" id="prodPriceDivisas" step="0.01" min="0" required placeholder="Ej: 45.00" oninput="updateCasheaPreview()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Precio BCV ($) <span class="text-slate-400 font-normal">(Opcional)</span></label>
+                            <input type="number" id="prodPriceBcv" step="0.01" min="0" placeholder="Ej: 52.00" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Estado</label>
+                            <select id="prodStatus" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 outline-none text-sm bg-white">
+                                <option value="Disponible">Disponible</option>
+                                <option value="Agotado">Agotado</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Descripción / Detalles</label>
+                        <textarea id="prodDesc" rows="2" placeholder="Marca, características principales, garantía..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none text-sm"></textarea>
+                    </div>
+
+                    <!-- Cashea -->
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5">
+                        <label class="flex items-center gap-2.5 cursor-pointer">
+                            <input type="checkbox" id="prodCashea" checked onchange="updateCasheaPreview()" class="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500">
+                            <span class="text-sm font-bold text-emerald-900">Disponible con Cashea (40% inicial + 3 cuotas)</span>
+                        </label>
+                        <p id="casheaPreviewText" class="text-xs text-emerald-700 mt-1.5 ml-6 font-medium">
+                            Ingresa el precio en Divisas para ver el cálculo automático de Cashea.
+                        </p>
+                    </div>
+
+                    <!-- Foto del Producto -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                        <label class="block text-xs font-bold text-slate-700 uppercase">Foto del Producto</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+                            <div>
+                                <label class="block text-xs text-slate-500 mb-1">Subir desde teléfono o PC:</label>
+                                <input type="file" id="prodImageFile" accept="image/*" onchange="handleProductImageUpload(event)" class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-navy-900 file:text-white hover:file:bg-navy-800 cursor-pointer">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-500 mb-1">O pegar enlace (URL) de imagen:</label>
+                                <input type="url" id="prodImageUrl" placeholder="https://..." oninput="previewImageUrl()" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:border-orange-500 outline-none">
+                            </div>
+                        </div>
+                        <div id="prodImagePreviewBox" class="hidden flex items-center gap-3 pt-2">
+                            <img id="prodImagePreview" src="" alt="Vista previa" class="w-16 h-16 object-cover rounded-xl border border-slate-300 bg-white">
+                            <div class="text-xs text-slate-600">
+                                <p class="font-semibold text-emerald-700"><i class="fa-solid fa-check mr-1"></i>Imagen lista</p>
+                                <button type="button" onclick="clearProductImage()" class="text-red-500 hover:underline mt-0.5">Quitar imagen</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+                        <button type="button" id="cancelEditBtn" onclick="resetProductForm()" class="hidden px-4 py-2.5 rounded-xl border border-slate-300 text-slate-600 font-semibold text-sm hover:bg-slate-100 transition">
+                            Cancelar Edición
+                        </button>
+                        <button type="submit" class="bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-white font-bold px-6 py-2.5 rounded-xl shadow-md transition flex items-center gap-2 text-sm">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            <span>Guardar Producto</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- TAB 2: INVENTARIO -->
+            <div id="adminTabInventory" class="hidden p-5 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-amber-50 border border-amber-200 p-3.5 rounded-xl">
+                    <div class="text-xs sm:text-sm text-amber-900">
+                        <i class="fa-solid fa-lightbulb text-amber-500 mr-1.5"></i>
+                        Administra tu inventario o respalda tu catálogo en JSON.
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="exportCatalogJson()" class="bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold px-3 py-2 rounded-lg shadow transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-download"></i> Exportar JSON
+                        </button>
+                        <label class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-2 rounded-lg shadow transition flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-upload"></i> Importar JSON
+                            <input type="file" id="importJsonInput" accept="application/json,.json" onchange="importCatalogJson(event)" class="hidden">
+                        </label>
+                        <button onclick="confirmClearSamples()" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-2 rounded-lg shadow transition shrink-0">
+                            <i class="fa-solid fa-trash-can mr-1"></i> Limpiar productos de ejemplo
+                        </button>
+                    </div>
+                </div>
+
+                <div id="adminInventoryList" class="divide-y divide-slate-200 max-h-[55vh] overflow-y-auto pr-1"></div>
+            </div>
+
+            <!-- TAB 3: CAMBIAR LOGO -->
+            <div id="adminTabLogo" class="hidden p-5 sm:p-6 space-y-5">
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col sm:flex-row items-center gap-6">
+                    <div class="bg-navy-900 p-5 rounded-2xl flex items-center justify-center min-w-[180px] min-h-[100px] shadow-inner" id="logoPreviewContainer"></div>
+                    <div class="flex-1 space-y-3 w-full">
+                        <h3 class="font-bold text-navy-900 text-base">Logo Oficial de Surtiventa Online</h3>
+                        <p class="text-xs text-slate-500">Sube tu logo en formato PNG, JPG o WEBP. Se guarda de inmediato en el encabezado y pie de página.</p>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Subir archivo desde tu dispositivo:</label>
+                            <input type="file" id="logoFileInput" accept="image/*" onchange="handleLogoFileUpload(event)" class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-orange-500 file:text-white hover:file:bg-orange-400 cursor-pointer">
+                        </div>
+
+                        <div class="flex gap-2">
+                            <input type="url" id="logoUrlInput" placeholder="O pega la URL directa de tu logo..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs focus:border-orange-500 outline-none">
+                            <button onclick="saveLogoFromUrl()" class="bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition">
+                                Aplicar URL
+                            </button>
+                        </div>
+
+                        <div class="pt-1">
+                            <button onclick="resetDefaultLogo()" class="text-xs text-red-600 hover:underline font-medium">
+                                <i class="fa-solid fa-rotate-left mr-1"></i> Restaurar logo por defecto
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL DE CONFIRMACIÓN PERSONALIZADO ==================== -->
+    <div id="confirmModal" class="fixed inset-0 z-[60] hidden flex items-center justify-center bg-navy-950/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl animate-fade-in">
+            <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-xl mx-auto mb-4">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 id="confirmTitle" class="text-lg font-bold text-center text-navy-900">¿Estás seguro?</h3>
+            <p id="confirmMessage" class="text-sm text-slate-500 text-center mt-2">Esta acción no se puede deshacer.</p>
+            <div class="flex gap-3 mt-6">
+                <button onclick="closeConfirmModal()" class="flex-1 py-2.5 px-4 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
+                    Cancelar
+                </button>
+                <button id="confirmActionBtn" class="flex-1 py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow transition">
+                    Confirmar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NOTIFICACIONES TOAST ==================== -->
+    <div id="toastContainer" class="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-[70] pointer-events-none space-y-2 w-[90%] max-w-sm"></div>
+
+    <!-- ==================== SCRIPT PRINCIPAL (CARGA INMEDIATA + LOCALSTORAGE) ==================== -->
+    <script>
+        // =========================================================================
+        // 1. CONSTANTES, CATÁLOGOS Y DATOS DE EJEMPLO
+        // =========================================================================
+        const WHATSAPP_NUMBER = "584145125799";
+        const STORAGE_KEYS = {
+            PRODUCTS: "surtiventa_products_v2",
+            LOGO: "surtiventa_logo_v2",
+            SAMPLES_CLEARED: "surtiventa_samples_cleared_v2"
+        };
+
+        const CATEGORIES = [
+            { id: "Todos", name: "Todos", icon: "fa-border-all", color: "bg-slate-100 text-navy-900" },
+            { id: "Ferretería", name: "Ferretería", icon: "fa-screwdriver-wrench", color: "bg-amber-100 text-amber-700" },
+            { id: "Quincallería", name: "Quincallería", icon: "fa-gem", color: "bg-pink-100 text-pink-700" },
+            { id: "Juguetería", name: "Juguetería", icon: "fa-puzzle-piece", color: "bg-sky-100 text-sky-700" },
+            { id: "Motocicleta", name: "Motocicleta", icon: "fa-motorcycle", color: "bg-red-100 text-red-700" },
+            { id: "Computación", name: "Computación", icon: "fa-laptop", color: "bg-indigo-100 text-indigo-700" },
+            { id: "Reproductores y Vehículos", name: "Reproductores y Vehículos", icon: "fa-car", color: "bg-emerald-100 text-emerald-700" },
+            { id: "Iluminación", name: "Iluminación", icon: "fa-lightbulb", color: "bg-yellow-100 text-yellow-700" },
+            { id: "Hogar", name: "Hogar", icon: "fa-couch", color: "bg-orange-100 text-orange-700" },
+            { id: "Belleza", name: "Belleza", icon: "fa-wand-magic-sparkles", color: "bg-purple-100 text-purple-700" }
+        ];
+
+        const SAMPLE_PRODUCTS = [
+            {
+                id: "sample-ferreteria",
+                name: "Taladro Percutor 1/2\" 750W con Maletín",
+                category: "Ferretería",
+                priceDivisas: 48.00,
+                priceBcv: 55.00,
+                description: "Velocidad variable reversible, mango auxiliar y set de mechas incluido.",
+                image: "https://placehold.co/600x450/0f172a/f97316?text=Ferreteria+%7C+Taladro",
+                cashea: true,
+                status: "Disponible",
+                isSample: true,
+                createdAt: 1001
+            },
+            {
+                id: "sample-quincalleria",
+                name: "Termo Acero Inoxidable 1.2L con Pitillo",
+                category: "Quincallería",
+                priceDivisas: 18.00,
+                priceBcv: 21.00,
+                description: "Mantiene bebidas frías hasta 12 horas y calientes 6 horas. Varios colores.",
+                image: "https://placehold.co/600x450/0f172a/ec4899?text=Quincalleria+%7C+Termo",
+                cashea: true,
+                status: "Disponible",
+                isSample: true,
+                createdAt: 1002
+            },
+            {
+                id: "sample-jugueteria",
+                name: "Carro a Control Remoto 4x4 Recargable",
+                category: "Juguetería",
+                priceDivisas: 25.00,
+                priceBcv: 29.00,
+                description: "Luces LED, suspensión todo terreno y batería recargable USB incluida.",
+                image: "https://placehold.co/600x450/0f172a/38bdf8?text=Jugueteria+%7C+Carro+RC",
+                cashea: true,
+                status: "Disponible",
+                isSample: true,
+                createdAt: 1003
+            },
+            {
+                id: "sample-motocicleta",
+                name: "Casco Integral Certificado DOT con Visera",
+                category: "Motocicleta",
+                priceDivisas: 42.00,
+                priceBcv: 48.00,
+                description: "Interior desmontable lavable, ventilación frontal y broche micrométrico.",
+                image: "https://placehold.co/600x450/0f172a/ef4444?text=Motocicleta+%7C+Casco",
+                cashea: true,
+                status: "Disponible",
+                isSample: true,
+                createdAt: 1004
+            },
+            {
+                id: "sample-computacion",
+                name: "Combo Teclado y Mouse Gamer RGB USB",
+                category: "Computación",
+                priceDivisas: 22.00,
+                priceBcv: 26.00,
+                description: "Retroiluminación LED multicolor, teclas silenciosas y mouse 3200 DPI.",
+                image: "https://placehold.co/600x450/0f172a/818cf8?text=Computacion+%7C+Combo+RGB",
+                cashea: true,
+                status: "Disponible",
+                isSample: true,
+                createdAt: 1005
+            },
+            {
+                id: "sample-vehiculos",
+                name: "Reproductor Android 9\" CarPlay + Cámara",
+                category: "Reproductores y Vehículos",
+                priceDivisas: 85.00,
+                priceBcv: 98.00,
+                description: "Pantalla táctil HD, Bluetooth, WiFi, GPS y cámara de retroceso incluida.",
+                image: "https://placehold.co/600x450/0f172a/10b981?text=Vehiculos+%7C+Reproductor",
+                cashea: true,
+                status: "Disponible",
+                isSample: true,
+                createdAt: 1006
+            },
+            {
+                id: "sample-iluminacion",
+                name: "Reflector LED Solar 200W con Control",
+                category: "Iluminación",
+                priceDivisas: 32.00,
+                priceBcv: 37.00,
+                description: "Resistente al agua IP66, panel solar incluido y encendido automático nocturno.",
+                image: "https://placehold.co/600x450/0f172a/eab308?text=Iluminacion+%7C+Reflector",
+                cashea: true,
+                status: "Disponible",
+                isSample: true,
+                createdAt: 1007
+            },
+            {
+                id: "sample-hogar",
+                name: "Freidora de Aire Digital 5.5 Litros",
+                category: "Hogar",
+                priceDivisas: 65.00,
+                priceBcv: 75.00,
+                description: "Panel táctil con 8 programas preestablecidos y cesta antiadherente.",
+                image: "https://placehold.co/600x450/0f172a/f97316?text=Hogar+%7C+Air+Fryer",
+                cashea: true,
+                status: "Disponible",
+                isSample: true,
+                createdAt: 1008
+            },
+            {
+                id: "sample-belleza",
+                name: "Plancha de Cabello Nano Titanium 450°F",
+                category: "Belleza",
+                priceDivisas: 28.00,
+                priceBcv: 33.00,
+                description: "Calentamiento rápido, placas flotantes y cable giratorio 360 grados.",
+                image: "https://placehold.co/600x450/0f172a/a855f7?text=Belleza+%7C+Plancha",
+                cashea: true,
+                status: "Disponible",
+                isSample: true,
+                createdAt: 1009
+            }
+        ];
+
+        // =========================================================================
+        // 2. ESTADO GLOBAL Y PERSISTENCIA INMEDIATA EN LOCALSTORAGE
+        // =========================================================================
+        let products = [];
+        let cart = [];
+        let activeCategory = "Todos";
+        let searchQuery = "";
+        let customLogoUrl = null;
+        let uploadedProductImageBase64 = "";
+        let pendingConfirmAction = null;
+
+        // Puente opcional para sincronización con la nube (Firestore)
+        window.cloudSync = {
+            saveProduct: null,
+            deleteProduct: null,
+            saveLogo: null,
+            markSamplesCleared: null,
+            syncAllProducts: null
+        };
+
+        function loadLocalState() {
+            try {
+                const savedLogo = localStorage.getItem(STORAGE_KEYS.LOGO);
+                customLogoUrl = savedLogo || null;
+
+                const samplesCleared = localStorage.getItem(STORAGE_KEYS.SAMPLES_CLEARED) === "true";
+                const savedProductsRaw = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+
+                if (savedProductsRaw) {
+                    const parsed = JSON.parse(savedProductsRaw);
+                    if (Array.isArray(parsed)) {
+                        products = parsed;
+                        return;
+                    }
+                }
+
+                // Primera carga: cargar 1 ejemplo por catálogo solo si no se han limpiado
+                if (!samplesCleared) {
+                    products = [...SAMPLE_PRODUCTS];
+                    saveLocalProducts();
+                } else {
+                    products = [];
+                }
+            } catch (err) {
+                console.error("Error leyendo localStorage:", err);
+                products = [...SAMPLE_PRODUCTS];
+            }
+        }
+
+        function saveLocalProducts() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
+            } catch (err) {
+                console.error("Error guardando productos en localStorage:", err);
+                showToast("Memoria local llena. Usa imágenes más ligeras o URL.", "error");
+            }
+        }
+
+        function saveLocalLogo(logoData) {
+            try {
+                if (logoData) {
+                    localStorage.setItem(STORAGE_KEYS.LOGO, logoData);
+                } else {
+                    localStorage.removeItem(STORAGE_KEYS.LOGO);
+                }
+            } catch (err) {
+                console.error("Error guardando logo en localStorage:", err);
+            }
+        }
+
+        window.updateSyncBadge = function(mode, text) {
+            const badge = document.getElementById("syncStatusBadge");
+            if (!badge) return;
+            if (mode === "cloud") {
+                badge.innerHTML = `<i class="fa-solid fa-cloud-check text-emerald-400"></i><span class="text-emerald-300">${text || "Sincronizado en la nube"}</span>`;
+            } else {
+                badge.innerHTML = `<i class="fa-solid fa-hard-drive text-amber-400"></i><span class="text-slate-200">${text || "Guardado local"}</span>`;
+            }
+        };
+
+        // =========================================================================
+        // 3. RENDERIZADO DE LOGO
+        // =========================================================================
+        function getLogoMarkup(isSmall = false) {
+            if (customLogoUrl) {
+                return `
+                    <img src="${customLogoUrl}" alt="Logo Surtiventa Online" class="${isSmall ? 'h-10' : 'h-11 sm:h-12'} w-auto max-w-[180px] object-contain rounded-lg bg-white/10 p-1">
+                    <div class="leading-tight">
+                        <span class="block font-extrabold ${isSmall ? 'text-sm' : 'text-base sm:text-lg'} text-white tracking-tight">Surtiventa <span class="text-orange-400">Online</span></span>
+                        <span class="block text-[10px] text-slate-400 font-medium">@surtiventaonlineoficial</span>
+                    </div>
+                `;
+            }
+            return `
+                <svg class="${isSmall ? 'w-10 h-10' : 'w-11 h-11 sm:w-12 sm:h-12'} shrink-0 drop-shadow" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="64" height="64" rx="16" fill="#1e293b"/>
+                    <rect x="3" y="3" width="58" height="58" rx="13" stroke="#f97316" stroke-width="2.5"/>
+                    <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="25">SV</text>
+                    <circle cx="50" cy="14" r="5" fill="#10b981"/>
+                </svg>
+                <div class="leading-tight">
+                    <span class="block font-extrabold ${isSmall ? 'text-sm' : 'text-base sm:text-lg'} text-white tracking-tight">Surtiventa <span class="text-orange-400">Online</span></span>
+                    <span class="block text-[10px] sm:text-xs text-slate-400 font-medium">@surtiventaonlineoficial</span>
+                </div>
+            `;
+        }
+
+        function renderLogos() {
+            const headerEl = document.getElementById("headerLogoContainer");
+            const footerEl = document.getElementById("footerLogoContainer");
+            const previewEl = document.getElementById("logoPreviewContainer");
+            if (headerEl) headerEl.innerHTML = getLogoMarkup(false);
+            if (footerEl) footerEl.innerHTML = getLogoMarkup(true);
+            if (previewEl) previewEl.innerHTML = `<div class="flex items-center gap-3">${getLogoMarkup(false)}</div>`;
+        }
+
+        // =========================================================================
+        // 4. RENDERIZADO DE LOS 9 CATÁLOGOS CON CONTADOR
+        // =========================================================================
+        function renderCategories() {
+            const container = document.getElementById("categoryGrid");
+            if (!container) return;
+
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = activeCategory === cat.id;
+                const count = cat.id === "Todos"
+                    ? products.length
+                    : products.filter(p => p.category === cat.id).length;
+
+                return `
+                    <button onclick="selectCategory('${cat.id}')"
+                        class="relative flex flex-col items-center justify-center p-3 rounded-2xl border transition text-center
+                        ${isActive
+                            ? 'bg-navy-900 text-white border-orange-500 shadow-md ring-2 ring-orange-400/40'
+                            : 'bg-white text-slate-700 border-slate-200 hover:border-orange-400 hover:shadow-sm'}">
+                        <span class="absolute top-1.5 right-2 text-[10px] font-bold px-1.5 py-0.5 rounded-full ${isActive ? 'bg-orange-500 text-white' : 'bg-slate-100 text-slate-500'}">
+                            ${count}
+                        </span>
+                        <div class="w-9 h-9 rounded-xl flex items-center justify-center text-base mb-1.5 ${isActive ? 'bg-orange-500 text-white' : cat.color}">
+                            <i class="fa-solid ${cat.icon}"></i>
+                        </div>
+                        <span class="text-[11px] font-bold leading-tight line-clamp-2">${cat.name}</span>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function selectCategory(catId) {
+            activeCategory = catId;
+            renderCategories();
+            renderProducts();
+        }
+
+        // Buscador en tiempo real
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            searchQuery = e.target.value.trim().toLowerCase();
+            document.getElementById("clearSearchBtn").classList.toggle("hidden", !searchQuery);
+            renderProducts();
+        });
+
+        function clearSearch() {
+            document.getElementById("searchInput").value = "";
+            searchQuery = "";
+            document.getElementById("clearSearchBtn").classList.add("hidden");
+            renderProducts();
+        }
+
+        function resetFilters() {
+            activeCategory = "Todos";
+            clearSearch();
+            renderCategories();
+            renderProducts();
+        }
+
+        // =========================================================================
+        // 5. RENDERIZADO DE PRODUCTOS + CÁLCULO AUTOMÁTICO DE CASHEA
+        // =========================================================================
+        function renderProducts() {
+            const grid = document.getElementById("productsGrid");
+            const emptyState = document.getElementById("emptyState");
+            const countLabel = document.getElementById("productCountLabel");
+
+            const filtered = products.filter(p => {
+                const matchCat = activeCategory === "Todos" || p.category === activeCategory;
+                const matchSearch = !searchQuery ||
+                    (p.name && p.name.toLowerCase().includes(searchQuery)) ||
+                    (p.description && p.description.toLowerCase().includes(searchQuery)) ||
+                    (p.category && p.category.toLowerCase().includes(searchQuery));
+                return matchCat && matchSearch;
+            });
+
+            countLabel.textContent = `${filtered.length} ${filtered.length === 1 ? "producto" : "productos"}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+            grid.innerHTML = filtered.map(p => {
+                const priceDiv = Number(p.priceDivisas) || 0;
+                const priceBcv = p.priceBcv ? Number(p.priceBcv) : null;
+                const isAvailable = p.status !== "Agotado";
+
+                const casheaInicial = (priceDiv * 0.40).toFixed(2);
+                const casheaCuota = ((priceDiv * 0.60) / 3).toFixed(2);
+
+                const waText = encodeURIComponent(
+                    `Hola Surtiventa Online! Me interesa este producto:\n` +
+                    `📦 *${p.name}*\n` +
+                    `📂 Catálogo: ${p.category}\n` +
+                    `💵 Precio Divisas: $${priceDiv.toFixed(2)}` +
+                    (priceBcv ? `\n🏛️ Precio BCV: $${priceBcv.toFixed(2)}` : "") +
+                    (p.cashea ? `\n💳 Cashea: Inicial 40% $${casheaInicial} | 3 cuotas de $${casheaCuota}` : "")
+                );
+
+                const fallbackImg = `https://placehold.co/600x450/0f172a/f97316?text=${encodeURIComponent(p.category)}`;
+
+                return `
+                    <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col animate-fade-in">
+                        <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden">
+                            <img src="${p.image || fallbackImg}"
+                                 onerror="this.onerror=null;this.src='${fallbackImg}';"
+                                 alt="${p.name}"
+                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-105 ${!isAvailable ? 'grayscale opacity-70' : ''}">
+                            <span class="absolute top-3 left-3 bg-navy-900/90 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-1 rounded-lg shadow">
+                                ${p.category}
+                            </span>
+                            <span class="absolute top-3 right-3 text-[11px] font-bold px-2.5 py-1 rounded-lg shadow ${isAvailable ? 'bg-emerald-500 text-white' : 'bg-red-600 text-white'}">
+                                ${isAvailable ? "Disponible" : "Agotado"}
+                            </span>
+                        </div>
+
+                        <div class="p-4 flex-1 flex flex-col">
+                            <h3 class="font-bold text-navy-900 text-base leading-snug line-clamp-2">${p.name}</h3>
+                            <p class="text-slate-500 text-xs mt-1.5 line-clamp-2 flex-1">${p.description || "Consulta disponibilidad y detalles en tienda."}</p>
+
+                            <div class="mt-4 pt-3 border-t border-slate-100">
+                                <div class="flex items-baseline justify-between gap-2">
+                                    <div>
+                                        <span class="text-[11px] uppercase font-bold text-slate-400 block">Precio Divisas</span>
+                                        <span class="text-2xl font-extrabold text-navy-900">$${priceDiv.toFixed(2)}</span>
+                                    </div>
+                                    ${priceBcv ? `
+                                        <div class="text-right">
+                                            <span class="text-[11px] uppercase font-bold text-slate-400 block">Tasa BCV</span>
+                                            <span class="text-sm font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-lg">$${priceBcv.toFixed(2)}</span>
+                                        </div>
+                                    ` : ""}
+                                </div>
+
+                                ${p.cashea ? `
+                                    <div class="mt-2.5 bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-xs text-emerald-900">
+                                        <div class="font-bold flex items-center gap-1.5 text-emerald-700">
+                                            <i class="fa-solid fa-credit-card"></i>
+                                            <span>Inicial 40%: $${casheaInicial} | 3 cuotas de $${casheaCuota}</span>
+                                        </div>
+                                    </div>
+                                ` : ""}
+                            </div>
+
+                            <div class="mt-4 grid grid-cols-1 gap-2">
+                                <button onclick="addToCart('${p.id}')" ${!isAvailable ? "disabled" : ""}
+                                    class="w-full py-2.5 px-3 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2
+                                    ${isAvailable
+                                        ? "bg-orange-500 hover:bg-orange-400 text-white shadow-sm"
+                                        : "bg-slate-200 text-slate-400 cursor-not-allowed"}">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                    <span>${isAvailable ? "Agregar al carrito" : "Sin stock"}</span>
+                                </button>
+                                <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" rel="noopener noreferrer"
+                                    class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-sm">
+                                    <i class="fa-brands fa-whatsapp text-base"></i>
+                                    <span>Pedir por WhatsApp</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // =========================================================================
+        // 6. CARRITO DE COMPRAS
+        // =========================================================================
+        function addToCart(productId) {
+            const prod = products.find(p => p.id === productId);
+            if (!prod || prod.status === "Agotado") return;
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...prod, qty: 1 });
+            }
+            renderCart();
+            showToast(`"${prod.name}" agregado al carrito`, "success");
+        }
+
+        function updateCartQty(productId, delta) {
+            const idx = cart.findIndex(item => item.id === productId);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            renderCart();
+        }
+
+        function clearCart() {
+            cart = [];
+            renderCart();
+            showToast("Carrito vaciado", "info");
+        }
+
+        function renderCart() {
+            const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+            document.getElementById("cartBadgeDesktop").textContent = totalItems;
+            const badgeMobile = document.getElementById("cartBadgeMobile");
+            badgeMobile.textContent = totalItems;
+            badgeMobile.classList.toggle("hidden", totalItems === 0);
+
+            const container = document.getElementById("cartItemsContainer");
+            const totalDivisasEl = document.getElementById("cartTotalDivisas");
+            const totalBcvRow = document.getElementById("cartTotalBcvRow");
+            const totalBcvEl = document.getElementById("cartTotalBcv");
+            const casheaRow = document.getElementById("cartCasheaRow");
+            const casheaDetail = document.getElementById("cartCasheaDetail");
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <i class="fa-solid fa-cart-arrow-down text-4xl text-slate-300 mb-3"></i>
+                        <p class="text-slate-500 font-medium">Tu carrito está vacío</p>
+                        <p class="text-xs text-slate-400 mt-1">Agrega productos del catálogo para armar tu pedido.</p>
+                    </div>
+                `;
+                totalDivisasEl.textContent = "$0.00";
+                totalBcvRow.classList.add("hidden");
+                casheaRow.classList.add("hidden");
+                return;
+            }
+
+            let sumDivisas = 0;
+            let sumBcv = 0;
+            let hasAnyBcv = false;
+
+            container.innerHTML = cart.map(item => {
+                const subDiv = Number(item.priceDivisas) * item.qty;
+                sumDivisas += subDiv;
+                if (item.priceBcv) {
+                    sumBcv += Number(item.priceBcv) * item.qty;
+                    hasAnyBcv = true;
+                } else {
+                    sumBcv += subDiv;
+                }
+
+                return `
+                    <div class="flex gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-lg object-cover bg-white shrink-0 border border-slate-200">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-sm text-navy-900 truncate">${item.name}</h4>
+                            <p class="text-xs text-slate-500">${item.category}</p>
+                            <div class="flex items-center justify-between mt-2">
+                                <span class="font-extrabold text-sm text-navy-900">$${subDiv.toFixed(2)}</span>
+                                <div class="flex items-center gap-2 bg-white border border-slate-300 rounded-lg px-1.5 py-0.5">
+                                    <button onclick="updateCartQty('${item.id}', -1)" class="text-slate-600 hover:text-red-600 px-1 font-bold">-</button>
+                                    <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                                    <button onclick="updateCartQty('${item.id}', 1)" class="text-slate-600 hover:text-emerald-600 px-1 font-bold">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            totalDivisasEl.textContent = `$${sumDivisas.toFixed(2)}`;
+            if (hasAnyBcv) {
+                totalBcvRow.classList.remove("hidden");
+                totalBcvEl.textContent = `$${sumBcv.toFixed(2)}`;
+            } else {
+                totalBcvRow.classList.add("hidden");
+            }
+
+            const iniCart = (sumDivisas * 0.40).toFixed(2);
+            const cuotaCart = ((sumDivisas * 0.60) / 3).toFixed(2);
+            casheaDetail.textContent = `Inicial 40%: $${iniCart} | 3 cuotas de $${cuotaCart}`;
+            casheaRow.classList.remove("hidden");
+        }
+
+        function openCartDrawer() {
+            document.getElementById("cartDrawerOverlay").classList.remove("hidden");
+            document.getElementById("cartDrawer").classList.remove("translate-x-full");
+        }
+
+        function closeCartDrawer() {
+            document.getElementById("cartDrawerOverlay").classList.add("hidden");
+            document.getElementById("cartDrawer").classList.add("translate-x-full");
+        }
+
+        function sendCartToWhatsApp() {
+            if (cart.length === 0) {
+                showToast("Agrega al menos un producto al carrito", "error");
+                return;
+            }
+            let totalDiv = 0;
+            let msg = `¡Hola *Surtiventa Online*! 🛒 Quisiera realizar el siguiente pedido:\n\n`;
+            cart.forEach((item, index) => {
+                const sub = Number(item.priceDivisas) * item.qty;
+                totalDiv += sub;
+                msg += `${index + 1}. *${item.name}* (x${item.qty}) - $${sub.toFixed(2)}\n`;
+            });
+            const ini = (totalDiv * 0.40).toFixed(2);
+            const cuota = ((totalDiv * 0.60) / 3).toFixed(2);
+            msg += `\n💵 *Total en Divisas: $${totalDiv.toFixed(2)}*`;
+            msg += `\n💳 *Estimado Cashea:* Inicial $${ini} + 3 cuotas de $${cuota}`;
+            msg += `\n📍 Retiro en C.C. Forum Piso 2 Local 62 / Coordinar envío.`;
+
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+        }
+
+        // =========================================================================
+        // 7. PANEL DE ADMINISTRACIÓN
+        // =========================================================================
+        function populateCategorySelect() {
+            const select = document.getElementById("prodCategory");
+            select.innerHTML = CATEGORIES.filter(c => c.id !== "Todos").map(c =>
+                `<option value="${c.id}">${c.name}</option>`
+            ).join("");
+        }
+
+        function openAdminModal() {
+            document.getElementById("adminModal").classList.remove("hidden");
+            renderAdminInventory();
+            renderLogos();
+        }
+
+        function closeAdminModal() {
+            document.getElementById("adminModal").classList.add("hidden");
+        }
+
+        function switchAdminTab(tab) {
+            ["form", "inventory", "logo"].forEach(t => {
+                const cap = t.charAt(0).toUpperCase() + t.slice(1);
+                document.getElementById(`adminTab${cap}`).classList.toggle("hidden", t !== tab);
+                const btn = document.getElementById(`tabBtn${cap}`);
+                if (t === tab) {
+                    btn.classList.add("border-orange-500", "text-navy-900", "font-bold");
+                    btn.classList.remove("border-transparent", "text-slate-500");
+                } else {
+                    btn.classList.remove("border-orange-500", "text-navy-900", "font-bold");
+                    btn.classList.add("border-transparent", "text-slate-500");
+                }
+            });
+        }
+
+        function updateCasheaPreview() {
+            const price = parseFloat(document.getElementById("prodPriceDivisas").value);
+            const checked = document.getElementById("prodCashea").checked;
+            const textEl = document.getElementById("casheaPreviewText");
+            if (!checked) {
+                textEl.textContent = "Cashea desactivado para este producto.";
+                return;
+            }
+            if (!isNaN(price) && price > 0) {
+                const ini = (price * 0.40).toFixed(2);
+                const cuota = ((price * 0.60) / 3).toFixed(2);
+                textEl.textContent = `Vista previa: Inicial 40%: $${ini} | 3 cuotas de $${cuota}`;
+            } else {
+                textEl.textContent = "Ingresa el precio en Divisas para ver el cálculo automático de Cashea.";
+            }
+        }
+
+        function resizeImageFile(file, maxSize = 600, mimeType = "image/jpeg", quality = 0.78) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > h && w > maxSize) {
+                            h = Math.round((h * maxSize) / w);
+                            w = maxSize;
+                        } else if (h > maxSize) {
+                            w = Math.round((w * maxSize) / h);
+                            h = maxSize;
+                        }
+                        const canvas = document.createElement("canvas");
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext("2d");
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL(mimeType, quality));
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handleProductImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            try {
+                uploadedProductImageBase64 = await resizeImageFile(file, 600, "image/jpeg", 0.76);
+                document.getElementById("prodImageUrl").value = "";
+                showProductImagePreview(uploadedProductImageBase64);
+            } catch (err) {
+                showToast("Error al procesar la imagen", "error");
+            }
+        }
+
+        function previewImageUrl() {
+            const url = document.getElementById("prodImageUrl").value.trim();
+            if (url) {
+                uploadedProductImageBase64 = "";
+                document.getElementById("prodImageFile").value = "";
+                showProductImagePreview(url);
+            } else {
+                document.getElementById("prodImagePreviewBox").classList.add("hidden");
+            }
+        }
+
+        function showProductImagePreview(src) {
+            document.getElementById("prodImagePreview").src = src;
+            document.getElementById("prodImagePreviewBox").classList.remove("hidden");
+        }
+
+        function clearProductImage() {
+            uploadedProductImageBase64 = "";
+            document.getElementById("prodImageFile").value = "";
+            document.getElementById("prodImageUrl").value = "";
+            document.getElementById("prodImagePreviewBox").classList.add("hidden");
+        }
+
+        function handleSaveProduct(event) {
+            event.preventDefault();
+            const editId = document.getElementById("editProductId").value;
+            const name = document.getElementById("prodName").value.trim();
+            const category = document.getElementById("prodCategory").value;
+            const priceDivisas = parseFloat(document.getElementById("prodPriceDivisas").value);
+            const priceBcvRaw = document.getElementById("prodPriceBcv").value;
+            const priceBcv = priceBcvRaw ? parseFloat(priceBcvRaw) : null;
+            const description = document.getElementById("prodDesc").value.trim();
+            const cashea = document.getElementById("prodCashea").checked;
+            const status = document.getElementById("prodStatus").value;
+            const imageUrlInput = document.getElementById("prodImageUrl").value.trim();
+
+            let finalImage = uploadedProductImageBase64 || imageUrlInput;
+            if (!finalImage) {
+                finalImage = `https://placehold.co/600x450/0f172a/f97316?text=${encodeURIComponent(name.substring(0, 22))}`;
+            }
+
+            const productObj = {
+                id: editId || ("prod-" + Date.now()),
+                name,
+                category,
+                priceDivisas,
+                priceBcv,
+                description,
+                image: finalImage,
+                cashea,
+                status,
+                isSample: false,
+                createdAt: Date.now()
+            };
+
+            if (editId) {
+                const idx = products.findIndex(p => p.id === editId);
+                if (idx !== -1) products[idx] = productObj;
+                showToast("Producto actualizado correctamente", "success");
+            } else {
+                products.unshift(productObj);
+                showToast("Producto guardado en el catálogo", "success");
+            }
+
+            saveLocalProducts();
+            renderCategories();
+            renderProducts();
+            renderAdminInventory();
+            resetProductForm();
+
+            // Sincronización en segundo plano con la nube si está disponible
+            if (typeof window.cloudSync.saveProduct === "function") {
+                window.cloudSync.saveProduct(productObj);
+            }
+        }
+
+        function editProduct(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById("editProductId").value = p.id;
+            document.getElementById("prodName").value = p.name;
+            document.getElementById("prodCategory").value = p.category;
+            document.getElementById("prodPriceDivisas").value = p.priceDivisas;
+            document.getElementById("prodPriceBcv").value = p.priceBcv || "";
+            document.getElementById("prodDesc").value = p.description || "";
+            document.getElementById("prodCashea").checked = !!p.cashea;
+            document.getElementById("prodStatus").value = p.status || "Disponible";
+
+            if (p.image && p.image.startsWith("data:")) {
+                uploadedProductImageBase64 = p.image;
+                document.getElementById("prodImageUrl").value = "";
+                showProductImagePreview(p.image);
+            } else if (p.image) {
+                uploadedProductImageBase64 = "";
+                document.getElementById("prodImageUrl").value = p.image;
+                showProductImagePreview(p.image);
+            } else {
+                clearProductImage();
+            }
+
+            document.getElementById("tabFormLabel").textContent = "Editando Producto";
+            document.getElementById("cancelEditBtn").classList.remove("hidden");
+            updateCasheaPreview();
+            switchAdminTab("form");
+        }
+
+        function resetProductForm() {
+            document.getElementById("productForm").reset();
+            document.getElementById("editProductId").value = "";
+            document.getElementById("prodCashea").checked = true;
+            document.getElementById("tabFormLabel").textContent = "Agregar Producto";
+            document.getElementById("cancelEditBtn").classList.add("hidden");
+            clearProductImage();
+            updateCasheaPreview();
+        }
+
+        function renderAdminInventory() {
+            document.getElementById("adminInventoryCount").textContent = products.length;
+            const list = document.getElementById("adminInventoryList");
+            if (products.length === 0) {
+                list.innerHTML = `<p class="text-center text-slate-500 py-8 text-sm">No hay productos cargados aún.</p>`;
+                return;
+            }
+            list.innerHTML = products.map(p => `
+                <div class="py-3 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="${p.image}" alt="${p.name}" class="w-12 h-12 rounded-xl object-cover border border-slate-200 shrink-0 bg-slate-100">
+                        <div class="min-w-0">
+                            <h4 class="font-bold text-sm text-navy-900 truncate">
+                                ${p.name}
+                                ${p.isSample ? '<span class="ml-1 text-[10px] bg-slate-200 text-slate-600 px-1.5 py-0.5 rounded">Ejemplo</span>' : ""}
+                            </h4>
+                            <p class="text-xs text-slate-500">${p.category} • <strong class="text-navy-900">$${Number(p.priceDivisas).toFixed(2)}</strong> • ${p.status}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="editProduct('${p.id}')" class="p-2 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 transition" title="Editar">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </button>
+                        <button onclick="confirmDeleteProduct('${p.id}', '${p.name.replace(/'/g, "\\'")}')" class="p-2 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 transition" title="Eliminar">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // Exportar / Importar JSON
+        function exportCatalogJson() {
+            const dataStr = JSON.stringify(products, null, 2);
+            const blob = new Blob([dataStr], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `catalogo_surtiventa_${new Date().toISOString().slice(0, 10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("Catálogo exportado en JSON", "success");
+        }
+
+        function importCatalogJson(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (!Array.isArray(imported)) {
+                        showToast("El archivo JSON no tiene un formato válido", "error");
+                        return;
+                    }
+                    const newItems = imported.map((item, idx) => ({
+                        ...item,
+                        id: item.id || ("imp-" + Date.now() + "-" + idx),
+                        isSample: false,
+                        createdAt: Date.now() + idx
+                    }));
+                    products = [...newItems, ...products];
+                    saveLocalProducts();
+                    renderCategories();
+                    renderProducts();
+                    renderAdminInventory();
+                    showToast(`${newItems.length} productos importados`, "success");
+                    if (typeof window.cloudSync.syncAllProducts === "function") {
+                        window.cloudSync.syncAllProducts(newItems);
+                    }
+                } catch (err) {
+                    showToast("Error al leer el archivo JSON", "error");
+                } finally {
+                    event.target.value = "";
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // =========================================================================
+        // 8. GESTIÓN DEL LOGO
+        // =========================================================================
+        async function handleLogoFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            try {
+                const resizedLogo = await resizeImageFile(file, 360, "image/png", 0.9);
+                applyLogo(resizedLogo);
+            } catch (err) {
+                showToast("Error al subir el logo", "error");
+            }
+        }
+
+        function saveLogoFromUrl() {
+            const url = document.getElementById("logoUrlInput").value.trim();
+            if (!url) {
+                showToast("Ingresa una URL válida", "error");
+                return;
+            }
+            applyLogo(url);
+            document.getElementById("logoUrlInput").value = "";
+        }
+
+        function resetDefaultLogo() {
+            applyLogo(null);
+            showToast("Logo por defecto restaurado", "info");
+        }
+
+        function applyLogo(logoData) {
+            customLogoUrl = logoData;
+            saveLocalLogo(logoData);
+            renderLogos();
+            if (logoData) showToast("Logo oficial guardado", "success");
+            if (typeof window.cloudSync.saveLogo === "function") {
+                window.cloudSync.saveLogo(logoData);
+            }
+        }
+
+        // =========================================================================
+        // 9. MODAL DE CONFIRMACIÓN Y ELIMINACIONES
+        // =========================================================================
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById("confirmTitle").textContent = title;
+            document.getElementById("confirmMessage").textContent = message;
+            pendingConfirmAction = onConfirm;
+            document.getElementById("confirmModal").classList.remove("hidden");
+        }
+
+        function closeConfirmModal() {
+            document.getElementById("confirmModal").classList.add("hidden");
+            pendingConfirmAction = null;
+        }
+
+        document.getElementById("confirmActionBtn").addEventListener("click", () => {
+            if (pendingConfirmAction) pendingConfirmAction();
+            closeConfirmModal();
+        });
+
+        function confirmDeleteProduct(id, name) {
+            openConfirmModal(
+                "Eliminar Producto",
+                `¿Deseas eliminar "${name}" del catálogo?`,
+                () => {
+                    products = products.filter(p => p.id !== id);
+                    saveLocalProducts();
+                    renderCategories();
+                    renderProducts();
+                    renderAdminInventory();
+                    showToast("Producto eliminado", "info");
+                    if (typeof window.cloudSync.deleteProduct === "function") {
+                        window.cloudSync.deleteProduct(id);
+                    }
+                }
+            );
+        }
+
+        function confirmClearSamples() {
+            const samples = products.filter(p => p.isSample);
+            if (samples.length === 0) {
+                showToast("No quedan productos de ejemplo", "info");
+                return;
+            }
+            openConfirmModal(
+                "Limpiar Productos de Ejemplo",
+                `Se eliminarán los ${samples.length} productos de ejemplo para dejar la tienda lista para tu mercancía real.`,
+                () => {
+                    const sampleIds = samples.map(s => s.id);
+                    products = products.filter(p => !p.isSample);
+                    localStorage.setItem(STORAGE_KEYS.SAMPLES_CLEARED, "true");
+                    saveLocalProducts();
+                    renderCategories();
+                    renderProducts();
+                    renderAdminInventory();
+                    showToast("Productos de ejemplo eliminados", "success");
+                    if (typeof window.cloudSync.markSamplesCleared === "function") {
+                        window.cloudSync.markSamplesCleared(sampleIds);
+                    }
+                }
+            );
+        }
+
+        // =========================================================================
+        // 10. NOTIFICACIONES TOAST Y ARRANQUE INMEDIATO
+        // =========================================================================
+        function showToast(message, type = "success") {
+            const container = document.getElementById("toastContainer");
+            const colors = {
+                success: "bg-emerald-600 text-white",
+                error: "bg-red-600 text-white",
+                info: "bg-navy-900 text-white"
+            };
+            const icons = {
+                success: "fa-check-circle",
+                error: "fa-circle-exclamation",
+                info: "fa-circle-info"
+            };
+            const toast = document.createElement("div");
+            toast.className = `${colors[type]} px-4 py-3 rounded-xl shadow-xl text-sm font-semibold flex items-center gap-2.5 animate-fade-in`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type]}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Exponer método para que el módulo de nube actualice la UI si llegan cambios remotos
+        window.applyCloudData = function(remoteProducts, remoteLogo) {
+            if (Array.isArray(remoteProducts) && remoteProducts.length > 0) {
+                products = remoteProducts;
+                saveLocalProducts();
+                renderCategories();
+                renderProducts();
+                renderAdminInventory();
+            }
+            if (remoteLogo !== undefined) {
+                customLogoUrl = remoteLogo || null;
+                saveLocalLogo(customLogoUrl);
+                renderLogos();
+            }
+        };
+
+        // ARRANQUE INMEDIATO (0ms de espera, nunca pantalla en blanco)
+        document.getElementById("currentYear").textContent = new Date().getFullYear();
+        loadLocalState();
+        populateCategorySelect();
+        renderLogos();
+        renderCategories();
+        renderProducts();
+        renderCart();
+    </script>
+
+    <!-- ==================== SINCRONIZACIÓN OPCIONAL EN LA NUBE (FIREBASE EN SEGUNDO PLANO) ==================== -->
+    <script type="module">
+        // Este bloque corre de forma totalmente aislada y segura en segundo plano.
+        // Si Firebase no está configurado o no hay internet, la tienda sigue funcionando 100% con localStorage.
+        try {
+            if (typeof __firebase_config !== "undefined" && __firebase_config) {
+                const { initializeApp } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js");
+                const { getAuth, signInAnonymously, signInWithCustomToken } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js");
+                const { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+
+                const appId = typeof __app_id !== "undefined" ? __app_id : "surtiventa-online";
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                const db = getFirestore(app);
+                const auth = getAuth(app);
+
+                if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                const user = auth.currentUser;
+                if (user) {
+                    const productsCol = collection(db, "artifacts", appId, "public", "data", "products");
+                    const settingsDoc = doc(db, "artifacts", appId, "public", "data", "settings", "storeConfig");
+
+                    window.updateSyncBadge("cloud", "Sincronizado en la nube");
+
+                    // Conectar acciones locales con Firestore
+                    window.cloudSync.saveProduct = async (prod) => {
+                        try {
+                            const { id, ...data } = prod;
+                            await setDoc(doc(productsCol, id), data, { merge: true });
+                        } catch (e) { console.error("Sync saveProduct:", e); }
+                    };
+
+                    window.cloudSync.deleteProduct = async (id) => {
+                        try {
+                            await deleteDoc(doc(productsCol, id));
+                        } catch (e) { console.error("Sync deleteProduct:", e); }
+                    };
+
+                    window.cloudSync.saveLogo = async (logoUrl) => {
+                        try {
+                            await setDoc(settingsDoc, { logoUrl: logoUrl || "" }, { merge: true });
+                        } catch (e) { console.error("Sync saveLogo:", e); }
+                    };
+
+                    window.cloudSync.markSamplesCleared = async (sampleIds) => {
+                        try {
+                            await setDoc(settingsDoc, { samplesCleared: true }, { merge: true });
+                            for (const sid of sampleIds) {
+                                await deleteDoc(doc(productsCol, sid));
+                            }
+                        } catch (e) { console.error("Sync clearSamples:", e); }
+                    };
+
+                    window.cloudSync.syncAllProducts = async (items) => {
+                        try {
+                            for (const item of items) {
+                                const { id, ...data } = item;
+                                await setDoc(doc(productsCol, id), data, { merge: true });
+                            }
+                        } catch (e) { console.error("Sync all:", e); }
+                    };
+
+                    // Escuchar cambios remotos en tiempo real
+                    onSnapshot(productsCol, (snapshot) => {
+                        if (!snapshot.empty) {
+                            const remoteList = [];
+                            snapshot.forEach(d => remoteList.push({ id: d.id, ...d.data() }));
+                            remoteList.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                            window.applyCloudData(remoteList, undefined);
+                        }
+                    }, (err) => console.error("Snapshot products:", err));
+
+                    onSnapshot(settingsDoc, (snap) => {
+                        if (snap.exists() && snap.data().logoUrl !== undefined) {
+                            window.applyCloudData(null, snap.data().logoUrl);
+                        }
+                    }, (err) => console.error("Snapshot settings:", err));
+                }
+            }
+        } catch (err) {
+            console.warn("Modo local activo (sin conexión a nube):", err);
+        }
+    </script>
+</body>
+</html>
